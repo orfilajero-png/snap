@@ -1,61 +1,47 @@
 <!doctype html>
 <html lang="es">
-
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>SnapShare - Demo</title>
-    <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SnapShare - Mensajería</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-    <main class="app">
-        <header>
-            <h1>SnapShare (demo)</h1>
-            <div id="auth-area">
-                <input id="email" placeholder="email" />
-                <input id="password" type="password" placeholder="contraseña" />
-                <button id="signupBtn">Crear cuenta</button>
-                <button id="signinBtn">Iniciar sesión</button>
-                <button id="signoutBtn" style="display:none">Salir</button>
-                <span id="userLabel"></span>
-            </div>
-        </header>
+  <header>
+    <h1>SnapShare</h1>
+    <p class="tag">Mini red social - Mensajes en tiempo real</p>
+  </header>
 
-        <section class="composer">
-            <textarea id="messageText" placeholder="Escribe un mensaje..."></textarea>
-            <input id="fileInput" type="file" />
-            <button id="sendBtn">Enviar</button>
-        </section>
+  <main>
+    <section class="sidebar">
+      <div class="profile">
+        <label for="displayName">Tu nombre</label>
+        <input id="displayName" placeholder="Ej: Jero" maxlength="20"/>
+        <button id="saveName">Guardar nombre</button>
+      </div>
 
-        <section id="feed" class="feed">
-            <!-- Mensajes aparecerán aquí -->
-        </section>
-    </main>
+      <div class="login-info">
+        <p id="uidDisplay">No conectado</p>
+      </div>
 
-    <!-- Firebase config + SDKs -->
-    <script type="module">
-        // tu configuración (la que diste)
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-analytics.js";
+      <div class="actions">
+        <button id="signOutBtn">Cerrar sesión</button>
+      </div>
+    </section>
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyC_CWcbLqcCc-1gFqrQ7pnFCDFg5AwJ9do",
-            authDomain: "snapshare-12e55.firebaseapp.com",
-            databaseURL: "https://snapshare-12e55-default-rtdb.firebaseio.com",
-            projectId: "snapshare-12e55",
-            storageBucket: "snapshare-12e55.firebasestorage.app",
-            messagingSenderId: "586012490975",
-            appId: "1:586012490975:web:84a11d8c21b47640877d6a",
-            measurementId: "G-7VEWEN7MKM"
-        };
+    <section class="chat">
+      <div id="messages" class="messages"></div>
 
-        const app = initializeApp(firebaseConfig);
-        const analytics = getAnalytics(app);
+      <form id="messageForm" class="messageForm">
+        <input id="messageInput" placeholder="Escribe tu mensaje..." autocomplete="off" />
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
 
-        // ahora cargamos nuestro archivo principal
-        import "./app.js";
-    </script>
+  <!-- Firebase config & SDKs -->
+  <script type="module" src="firebase.js"></script>
+  <!-- App logic -->
+  <script type="module" src="app.js"></script>
 </body>
-
 </html>
